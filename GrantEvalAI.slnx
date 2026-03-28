@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="GrantEvalAI.API/GrantEvalAI.API.csproj" />
+  <Project Path="GrantEvalAI.Application/GrantEvalAI.Application.csproj" />
+  <Project Path="GrantEvalAI.Domain/GrantEvalAI.Domain.csproj" />
+  <Project Path="GrantEvalAI.Infrastructure/GrantEvalAI.Infrastructure.csproj" />
+</Solution>

@@ -1,0 +1,357 @@
+:root {
+    --bg: #f3efe7;
+    --panel: rgba(255, 252, 247, 0.88);
+    --panel-strong: #fffaf2;
+    --ink: #1d2730;
+    --muted: #5f6b73;
+    --line: rgba(29, 39, 48, 0.12);
+    --primary: #0f766e;
+    --primary-strong: #0b5c56;
+    --accent: #d97706;
+    --shadow: 0 24px 60px rgba(34, 35, 39, 0.12);
+    --radius-xl: 28px;
+    --radius-lg: 20px;
+    --radius-md: 14px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at top left, rgba(15, 118, 110, 0.18), transparent 35%),
+        radial-gradient(circle at top right, rgba(217, 119, 6, 0.18), transparent 32%),
+        linear-gradient(180deg, #f9f4ea 0%, #efe9de 100%);
+}
+
+a {
+    color: inherit;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+}
+
+.page-shell {
+    width: min(1240px, calc(100% - 32px));
+    margin: 24px auto 40px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 24px;
+    padding: 40px;
+    background: linear-gradient(135deg, rgba(255, 250, 242, 0.92), rgba(255, 247, 234, 0.82));
+    border: 1px solid rgba(255, 255, 255, 0.65);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow);
+}
+
+.eyebrow,
+.section-kicker,
+.metric-label {
+    display: inline-block;
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+}
+
+.hero h1,
+.panel h2 {
+    margin: 12px 0;
+    line-height: 1.03;
+}
+
+.hero h1 {
+    font-size: clamp(2.4rem, 4vw, 4.5rem);
+    max-width: 10ch;
+}
+
+.hero p,
+.metric-detail,
+.status-box,
+.application-card p {
+    color: var(--muted);
+}
+
+.hero-copy p {
+    font-size: 1.05rem;
+    max-width: 58ch;
+}
+
+.hero-actions,
+.form-actions,
+.session-actions,
+.list-card-header {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.hero-panel {
+    display: grid;
+    gap: 16px;
+}
+
+.metric-card,
+.panel {
+    background: var(--panel);
+    border: 1px solid rgba(255, 255, 255, 0.7);
+    border-radius: var(--radius-lg);
+    backdrop-filter: blur(10px);
+}
+
+.metric-card {
+    padding: 22px;
+}
+
+.metric-card strong {
+    display: block;
+    margin-top: 12px;
+    font-size: 1.35rem;
+}
+
+.accent-card {
+    background: linear-gradient(135deg, rgba(15, 118, 110, 0.12), rgba(217, 119, 6, 0.12));
+}
+
+.main-grid {
+    display: grid;
+    grid-template-columns: 360px 1fr;
+    gap: 24px;
+    margin-top: 24px;
+}
+
+.panel {
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.panel-header,
+.workspace-header {
+    margin-bottom: 20px;
+}
+
+.tab-strip {
+    display: inline-flex;
+    padding: 6px;
+    background: rgba(29, 39, 48, 0.05);
+    border-radius: 999px;
+    margin-bottom: 18px;
+}
+
+.tab-button {
+    border: 0;
+    background: transparent;
+    padding: 10px 18px;
+    border-radius: 999px;
+    cursor: pointer;
+    color: var(--muted);
+}
+
+.tab-button.active {
+    background: #ffffff;
+    color: var(--ink);
+    box-shadow: 0 10px 24px rgba(29, 39, 48, 0.08);
+}
+
+.stack-form,
+.application-form {
+    display: grid;
+    gap: 14px;
+}
+
+label {
+    display: grid;
+    gap: 8px;
+    font-weight: 600;
+}
+
+input,
+textarea {
+    width: 100%;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-md);
+    padding: 14px 15px;
+    background: rgba(255, 255, 255, 0.76);
+    color: var(--ink);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 108px;
+}
+
+.primary-button,
+.secondary-button,
+.ghost-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 46px;
+    padding: 0 18px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.primary-button {
+    border: 0;
+    background: var(--primary);
+    color: #fff;
+    cursor: pointer;
+}
+
+.primary-button:hover {
+    background: var(--primary-strong);
+}
+
+.secondary-button {
+    border: 1px solid var(--line);
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.ghost-link {
+    border: 1px dashed rgba(29, 39, 48, 0.18);
+    color: var(--ink);
+}
+
+.workspace-layout {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 24px;
+}
+
+.form-card,
+.list-card {
+    background: var(--panel-strong);
+    border: 1px solid rgba(29, 39, 48, 0.08);
+    border-radius: var(--radius-lg);
+    padding: 22px;
+}
+
+.session-badge {
+    background: rgba(15, 118, 110, 0.12);
+    color: var(--primary-strong);
+    padding: 10px 14px;
+    border-radius: 999px;
+    font-weight: 700;
+}
+
+.application-list {
+    display: grid;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.application-card {
+    border: 1px solid rgba(29, 39, 48, 0.08);
+    border-radius: 18px;
+    padding: 18px;
+    background: rgba(255, 255, 255, 0.72);
+}
+
+.application-card-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.application-card h4 {
+    margin: 0 0 8px;
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(217, 119, 6, 0.12);
+    color: #9a4f00;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.status-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    border: 1px solid transparent;
+    font-size: 0.95rem;
+}
+
+.status-box.success {
+    background: rgba(15, 118, 110, 0.12);
+    color: #0b5c56;
+    border-color: rgba(15, 118, 110, 0.18);
+}
+
+.status-box.error {
+    background: rgba(190, 24, 93, 0.1);
+    color: #9d174d;
+    border-color: rgba(190, 24, 93, 0.16);
+}
+
+.status-box.neutral {
+    background: rgba(29, 39, 48, 0.05);
+    color: var(--muted);
+    border-color: rgba(29, 39, 48, 0.08);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.empty-state {
+    min-height: 180px;
+    place-content: center;
+    text-align: center;
+    color: var(--muted);
+    border: 1px dashed rgba(29, 39, 48, 0.14);
+    border-radius: 18px;
+    padding: 24px;
+}
+
+@media (max-width: 1024px) {
+    .hero,
+    .main-grid,
+    .workspace-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 640px) {
+    .page-shell {
+        width: min(100% - 20px, 100%);
+        margin: 12px auto 28px;
+    }
+
+    .hero,
+    .panel {
+        padding: 20px;
+    }
+
+    .hero h1 {
+        max-width: 100%;
+        font-size: 2.3rem;
+    }
+}

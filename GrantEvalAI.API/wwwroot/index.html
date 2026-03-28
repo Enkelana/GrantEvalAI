@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GrantEval AI</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="hero">
+            <div class="hero-copy">
+                <span class="eyebrow">GrantEval AI</span>
+                <h1>AI-assisted pre-evaluation for grant applications.</h1>
+                <p>
+                    Build, review, and improve applications in one place with structured scoring,
+                    readiness insights, and cleaner submission workflows.
+                </p>
+                <div class="hero-actions">
+                    <button id="goToAuthButton" class="primary-button" type="button">Start now</button>
+                    <a class="ghost-link" href="/swagger">Open API docs</a>
+                </div>
+            </div>
+            <div class="hero-panel">
+                <div class="metric-card">
+                    <span class="metric-label">Project status</span>
+                    <strong id="healthStatus">Checking API...</strong>
+                    <p class="metric-detail">Connected to your GrantEval AI backend.</p>
+                </div>
+                <div class="metric-card accent-card">
+                    <span class="metric-label">Workflow</span>
+                    <strong>Register, login, create, review</strong>
+                    <p class="metric-detail">MVP frontend connected directly to your live API.</p>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-grid">
+            <section id="authSection" class="panel auth-panel">
+                <div class="panel-header">
+                    <span class="section-kicker">Authentication</span>
+                    <h2>Access your workspace</h2>
+                </div>
+
+                <div class="tab-strip">
+                    <button id="loginTabButton" class="tab-button active" type="button">Login</button>
+                    <button id="registerTabButton" class="tab-button" type="button">Register</button>
+                </div>
+
+                <form id="loginForm" class="stack-form">
+                    <label>
+                        <span>Email</span>
+                        <input id="loginEmail" type="email" placeholder="you@example.com" required>
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input id="loginPassword" type="password" placeholder="Enter password" required>
+                    </label>
+                    <button class="primary-button" type="submit">Login</button>
+                </form>
+
+                <form id="registerForm" class="stack-form hidden">
+                    <label>
+                        <span>Full name</span>
+                        <input id="registerFullName" type="text" placeholder="Your full name" required>
+                    </label>
+                    <label>
+                        <span>Email</span>
+                        <input id="registerEmail" type="email" placeholder="you@example.com" required>
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input id="registerPassword" type="password" placeholder="At least 6 characters" required>
+                    </label>
+                    <button class="primary-button" type="submit">Create account</button>
+                </form>
+
+                <div id="authMessage" class="status-box neutral">Register or log in to manage applications.</div>
+            </section>
+
+            <section class="panel workspace-panel">
+                <div class="workspace-header">
+                    <div>
+                        <span class="section-kicker">Workspace</span>
+                        <h2>Your grant applications</h2>
+                    </div>
+                    <div class="session-actions">
+                        <span id="sessionBadge" class="session-badge">Not logged in</span>
+                        <button id="logoutButton" class="secondary-button" type="button">Logout</button>
+                    </div>
+                </div>
+
+                <div class="workspace-layout">
+                    <div class="form-card">
+                        <h3 id="formTitle">Create application</h3>
+                        <form id="applicationForm" class="application-form">
+                            <input id="applicationId" type="hidden">
+
+                            <label>
+                                <span>Title</span>
+                                <input id="title" type="text" required maxlength="200">
+                            </label>
+
+                            <label>
+                                <span>Sector</span>
+                                <input id="sector" type="text" required maxlength="100" placeholder="Education, Environment, Youth Innovation">
+                            </label>
+
+                            <label>
+                                <span>Problem statement</span>
+                                <textarea id="problemStatement" rows="3" required></textarea>
+                            </label>
+
+                            <label>
+                                <span>Objectives</span>
+                                <textarea id="objectives" rows="3" required></textarea>
+                            </label>
+
+                            <label>
+                                <span>Target beneficiaries</span>
+                                <textarea id="targetBeneficiaries" rows="3" required></textarea>
+                            </label>
+
+                            <label>
+                                <span>Proposed activities</span>
+                                <textarea id="proposedActivities" rows="3" required></textarea>
+                            </label>
+
+                            <label>
+                                <span>Expected impact</span>
+                                <textarea id="expectedImpact" rows="3" required></textarea>
+                            </label>
+
+                            <label>
+                                <span>Budget summary</span>
+                                <textarea id="budgetSummary" rows="3" required></textarea>
+                            </label>
+
+                            <label>
+                                <span>Timeline</span>
+                                <input id="timeline" type="text" required placeholder="6 months">
+                            </label>
+
+                            <div class="form-actions">
+                                <button id="saveApplicationButton" class="primary-button" type="submit">Save application</button>
+                                <button id="cancelEditButton" class="secondary-button hidden" type="button">Cancel edit</button>
+                            </div>
+                        </form>
+                        <div id="applicationMessage" class="status-box neutral">Login required to create or manage applications.</div>
+                    </div>
+
+                    <div class="list-card">
+                        <div class="list-card-header">
+                            <h3>Saved applications</h3>
+                            <button id="refreshApplicationsButton" class="secondary-button" type="button">Refresh</button>
+                        </div>
+                        <div id="applicationsList" class="application-list empty-state">
+                            No applications loaded yet.
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="/app.js"></script>
+</body>
+</html>
